@@ -1,0 +1,126 @@
+.report-view {
+  --font-mono: ui-monospace, monospace;
+  --font-sans: inherit;
+
+  --kumo-canvas: #0f0f0f;
+  --kumo-base: #171717;
+  --kumo-elevated: #141414;
+  --kumo-recessed: #262626;
+  --kumo-tint: #222222;
+  --kumo-illustration-bg: #1c1c1c;
+
+  --kumo-line: #2e2e2e;
+  --kumo-hairline: #262626;
+
+  --kumo-default: #ededed;
+  --kumo-strong: #fafafa;
+  --kumo-subtle: #a1a1a1;
+
+  --kumo-blue: #4e6dfd;
+  --kumo-focus: #4e6dfd;
+  --kumo-focus-ring: rgba(78, 109, 253, 0.32);
+  --kumo-focus-ring-0: rgba(78, 109, 253, 0);
+
+  --kumo-placeholder: #6b6b6b;
+  --kumo-badge-border: #3a3a3a;
+  --kumo-kbd-bg: #1f1f1f;
+  --kumo-kbd-border: #333333;
+  --kumo-kbd-text: #a1a1a1;
+  --step-empty: #2e2e2e;
+  --toast-bg: #262626;
+  --toast-text: #ededed;
+  --toast-border: #3a3a3a;
+  --shimmer-base: #8f8f8f;
+  --shimmer-peak: #fafafa;
+
+  /* 포인트 색상 (공통 대표 블루 #4e6dfd / 레드) */
+  --accent-blue: #4e6dfd;
+  --accent-blue-hover: #607cfe;
+  --accent-blue-border: #4e6dfd;
+  --accent-blue-text: #ffffff;
+  --accent-blue-glow: rgba(78, 109, 253, 0.55);
+  --accent-blue-glow-0: rgba(78, 109, 253, 0);
+  --accent-blue-tint: rgba(78, 109, 253, 0.16);
+  --accent-red: #ee675c;
+  --accent-red-tint: rgba(238, 103, 92, 0.14);
+
+  /* 보고서 심각도 & Kumo 시맨틱 컬러 (Dark) */
+  --kumo-layer-outer: #141414;
+  --kumo-matrix-group-bg: #121212;
+  --kumo-check-green: #4ade80;
+  --kumo-info-bg: rgba(78, 109, 253, 0.13);
+  --kumo-info-border: rgba(78, 109, 253, 0.25);
+  --kumo-info-title: #8fa6ff;
+  --kumo-info-text: #a5b4fc;
+  --kumo-link: #7c98ff;
+
+  --sev-critical: #f47067;
+  --sev-critical-dot: #e5534b;
+  --sev-critical-bg: rgba(229, 83, 75, 0.16);
+  --sev-critical-border: rgba(229, 83, 75, 0.32);
+
+  --sev-high: #f6c96c;
+  --sev-high-dot: #f2b646;
+  --sev-high-bg: rgba(242, 182, 70, 0.16);
+  --sev-high-border: rgba(242, 182, 70, 0.3);
+
+  --sev-medium: #7cbcff;
+  --sev-medium-dot: #59a9ff;
+  --sev-medium-bg: rgba(89, 169, 255, 0.16);
+  --sev-medium-border: rgba(89, 169, 255, 0.3);
+
+  --sev-low: #6ce0a6;
+  --sev-low-dot: #3fd28b;
+  --sev-low-bg: rgba(63, 210, 139, 0.15);
+  --sev-low-border: rgba(63, 210, 139, 0.28);
+
+  --sev-unknown: #a1a8b3;
+  --sev-unknown-dot: #7e8691;
+  --sev-unknown-bg: rgba(126, 134, 145, 0.18);
+  --sev-unknown-border: rgba(126, 134, 145, 0.3);
+
+  --sev-safe: #6ce0a6;
+  --sev-safe-dot: #3fd28b;
+  --sev-safe-bg: rgba(63, 210, 139, 0.14);
+  --sev-safe-border: rgba(63, 210, 139, 0.28);
+
+  /* 스캐너 벤 다이어그램 컬러 (Dark - 선명한 테두리 + 은은한 반투명 내부) */
+  --tool-osv: #59a9ff;
+  --tool-grype: #a78bfa;
+  --tool-trivy: #2dd4bf;
+  --venn-o: #59a9ff;
+  --venn-g: #a78bfa;
+  --venn-t: #2dd4bf;
+  --venn-og: #8494fb;
+  --venn-ot: #41c2df;
+  --venn-gt: #6ac4c6;
+  --venn-ogt: #6e9bff;
+  --venn-op-1: 0.13;
+  --venn-op-2: 0.22;
+  --venn-op-3: 0.3;
+  --venn-op-1-hover: 0.25;
+  --venn-op-2-hover: 0.35;
+  --venn-op-3-hover: 0.44;
+  --venn-op-1-active: 0.3;
+  --venn-op-2-active: 0.4;
+  --venn-op-3-active: 0.48;
+
+  /* IDE 신택스 하이라이팅 (Dark - GitHub Dark 톤) */
+  --hl-kw: #ff7b72;
+  --hl-str: #a5d6ff;
+  --hl-num: #79c0ff;
+  --hl-fn: #d2a8ff;
+  --hl-type: #ffa657;
+  --hl-prop: #79c0ff;
+  --hl-tag: #7ee787;
+  --hl-cmt: #7d8590;
+  --hl-meta: #d2a8ff;
+  --hl-var: #ffa657;
+  --hl-punct: #8b949e;
+  --hl-add: #7ee787;
+  --hl-add-bg: rgba(46, 160, 67, 0.16);
+  --hl-del: #ffa198;
+  --hl-del-bg: rgba(248, 81, 73, 0.16);
+
+  color-scheme: dark;
+}
