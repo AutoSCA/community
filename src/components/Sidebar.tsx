@@ -5,9 +5,7 @@ import { BrandSymbol, BrandWordmark } from './BrandLogo';
 
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 700px)').matches);
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const { user, status, refresh, logout } = useAuth();
+  const { authenticated, status, refresh } = useAuth();
 
   useEffect(() => {
     const small = window.matchMedia('(max-width: 700px)');
@@ -15,14 +13,6 @@ export function Sidebar() {
     small.addEventListener('change', resize);
     return () => small.removeEventListener('change', resize);
   }, []);
-
-  async function onLogout() {
-    setBusy(true);
-    setError('');
-    try { await logout(); }
-    catch { setError('로그아웃에 실패했습니다. 다시 시도해 주세요.'); }
-    finally { setBusy(false); }
-  }
 
   return <aside className={collapsed ? 'sidebar is-closed' : 'sidebar'}>
     <div className="sidebar-top">
@@ -37,9 +27,7 @@ export function Sidebar() {
       <div className="account">
         {status === 'loading' && <span role="status">세션 확인 중</span>}
         {status === 'error' && <><span role="alert">세션을 확인하지 못했습니다.</span><button className="text-button" onClick={() => void refresh()}>다시 시도</button></>}
-        {status === 'ready' && (user ? <><strong>{user.name}</strong><div className="muted">{user.email}</div></> : <a href={loginUrl}>AutoSCA 로그인 ↗</a>)}
-        {user && <button className="text-button" disabled={busy} onClick={() => void onLogout()}>로그아웃</button>}
-        {error && <p role="alert">{error}</p>}
+        {status === 'ready' && (authenticated ? <strong>로그인됨</strong> : <a href={loginUrl}>AutoSCA 로그인 ↗</a>)}
       </div>
     </div>
   </aside>;

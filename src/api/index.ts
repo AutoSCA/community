@@ -10,12 +10,11 @@ async function request<T>(endpoint: string | undefined, query = '', init?: Reque
   if (!endpoint) throw new Error('API URL이 설정되지 않았습니다.');
   const response = await fetch(`${base}${endpoint}${query}`, { credentials: 'include', ...init });
   const body = await response.json().catch(() => null);
-  if (response.status === 401) window.dispatchEvent(new Event('autosca-session-expired'));
   if (!response.ok || body?.result !== true) throw new ApiError(typeof body?.data === 'string' ? body.data : `요청에 실패했습니다. (${response.status})`, response.status);
   return body as T;
 }
 export const api = {
-  list: (sort: string, cursor?: string) => { const q = new URLSearchParams({ sort, limit: '9' }); if (cursor) q.set('cursor', cursor); return request<ListResponse>(endpoints.list, `?${q}`); },
+  list: (sort: string, cursor?: string, limit = 9) => { const q = new URLSearchParams({ sort, limit: String(limit) }); if (cursor) q.set('cursor', cursor); return request<ListResponse>(endpoints.list, `?${q}`); },
   report: (postId: string) => request<{ result: true; postId: string; github_url: string; data: Report }>(endpoints.report, `?${new URLSearchParams({ postId })}`),
   like: (postId: string, liked: boolean) => request<{ result: true; data: { postId: string; likeCount: number; isLiked: boolean } }>(liked ? endpoints.deleteLike : endpoints.postLike, '', { method: liked ? 'DELETE' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postId }) })
 };

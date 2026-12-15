@@ -5,7 +5,7 @@ import { RepositoryCard } from '../components/RepositoryCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/Status';
 
 export function MainPage() {
-  const { user } = useAuth();
+  const { authenticated, refresh } = useAuth();
   const [sort, setSort] = useState('default');
   const [cursors, setCursors] = useState<(string | undefined)[]>([undefined]);
   const [page, setPage] = useState<ListResponse | null>(null);
@@ -22,11 +22,11 @@ export function MainPage() {
       .then(result => { if (active) setPage(result); })
       .catch(err => { if (active) setListError(err.message); });
     return () => { active = false; };
-  }, [sort, cursors, attempt, user?.email]);
+  }, [sort, cursors, attempt, authenticated]);
 
   async function like(id: string, liked: boolean) {
     setNotice('');
-    if (!page?.authenticated || !user) {
+    if (!page?.authenticated || !authenticated) {
       setNeedsLogin(true);
       return;
     }
@@ -36,7 +36,7 @@ export function MainPage() {
       await api.like(id, liked);
       setCursors([undefined]);
     } catch (err) {
-      if (err instanceof ApiError && err.status === 401) setNeedsLogin(true);
+      if (err instanceof ApiError && err.status === 401) { setNeedsLogin(true); void refresh(); }
       else setNotice(err instanceof Error ? err.message : '좋아요 변경에 실패했습니다.');
     } finally {
       setBusy(false);
@@ -50,7 +50,7 @@ export function MainPage() {
         <option value="default">기본순</option><option value="likes">좋아요 인기순</option>
       </select>
     </div>
-    {needsLogin && (!user || !page?.authenticated) && <p className="status" role="status">좋아요를 누르려면 <a href={loginUrl}>AutoSCA에 로그인</a>해 주세요.</p>}
+    {needsLogin && <p className="status" role="status">좋아요를 누르려면 <a href={loginUrl}>AutoSCA에 로그인</a>해 주세요.</p>}
     {notice && <ErrorState message={notice}/>}
     {listError && <ErrorState message={listError} onRetry={() => setAttempt(n => n + 1)} />}
     {!page && !listError && <LoadingState message="저장소를 불러오는 중입니다."/>}
