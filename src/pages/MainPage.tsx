@@ -33,8 +33,17 @@ export function MainPage() {
     setNeedsLogin(false);
     setBusy(true);
     try {
-      await api.like(id, liked);
-      setCursors([undefined]);
+      const { data } = await api.like(id, liked);
+      if (sort === 'likes') {
+        setCursors([undefined]);
+      } else {
+        setPage(current => current && {
+          ...current,
+          data: current.data.map(repository => repository.postId === data.postId
+            ? { ...repository, likeCount: data.likeCount, isLiked: data.isLiked }
+            : repository),
+        });
+      }
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) { setNeedsLogin(true); void refresh(); }
       else setNotice(err instanceof Error ? err.message : '좋아요 변경에 실패했습니다.');

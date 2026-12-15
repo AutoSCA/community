@@ -21,8 +21,7 @@ export function Sidebar() {
     </div>
     <div id="sidebar-content" hidden={collapsed}>
       <nav aria-label="커뮤니티 메뉴" onClick={() => { if (window.matchMedia('(max-width: 700px)').matches) setCollapsed(true); }}>
-        <NavLink className="menu-item" end to="/community">커뮤니티 홈</NavLink>
-        <NavLink className="menu-item" to="/community/trending">Trending Repositories</NavLink>
+        <NavLink className="menu-item" to="/community">Trending Repositories</NavLink>
       </nav>
       <div className="account">
         {status === 'loading' && <span role="status">세션 확인 중</span>}
