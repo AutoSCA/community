@@ -4,7 +4,7 @@ export interface Vulnerability { id: string; severity?: string; title?: string |
 export interface Report { summary: Summary; vulnerabilities: Vulnerability[]; generatedAt?: string }
 export interface ListResponse { result: true; data: Repository[]; authenticated: boolean; pagination: { next_cursor: string | null; has_next: boolean; count: number; limit: number; sort: string } }
 const base = (import.meta.env.VITE_API_BASE_URL || 'https://api.autosca.cloud').replace(/\/$/, '');
-const endpoints = { list: import.meta.env.VITE_TRENDING_LIST_URL || '/autosca-get-trending-list', report: import.meta.env.VITE_TRENDING_REPORT_URL || '/autosca-get-trending-report', postLike: import.meta.env.VITE_TRENDING_POST_LIKE_URL || '/autosca-post-trending-like', deleteLike: import.meta.env.VITE_TRENDING_DELETE_LIKE_URL || '/autosca-delete-trending-like' };
+const endpoints = { me: import.meta.env.VITE_AUTOSCA_AUTH_ME_URL || '/autosca-get-auth-me', list: import.meta.env.VITE_TRENDING_LIST_URL || '/autosca-get-trending-list', report: import.meta.env.VITE_TRENDING_REPORT_URL || '/autosca-get-trending-report', postLike: import.meta.env.VITE_TRENDING_POST_LIKE_URL || '/autosca-post-trending-like', deleteLike: import.meta.env.VITE_TRENDING_DELETE_LIKE_URL || '/autosca-delete-trending-like' };
 export class ApiError extends Error { constructor(message: string, readonly status: number) { super(message); } }
 async function request<T>(endpoint: string | undefined, query = '', init?: RequestInit): Promise<T> {
   if (!endpoint) throw new Error('API URL이 설정되지 않았습니다.');
@@ -14,6 +14,7 @@ async function request<T>(endpoint: string | undefined, query = '', init?: Reque
   return body as T;
 }
 export const api = {
+  me: () => request<{ result: true; authenticated: boolean; email?: string }>(endpoints.me, '', { cache: 'no-store' }),
   list: (sort: string, cursor?: string, limit = 9) => { const q = new URLSearchParams({ sort, limit: String(limit) }); if (cursor) q.set('cursor', cursor); return request<ListResponse>(endpoints.list, `?${q}`); },
   report: (postId: string) => request<{ result: true; postId: string; github_url: string; data: Report }>(endpoints.report, `?${new URLSearchParams({ postId })}`),
   like: (postId: string, liked: boolean) => request<{ result: true; data: { postId: string; likeCount: number; isLiked: boolean } }>(liked ? endpoints.deleteLike : endpoints.postLike, '', { method: liked ? 'DELETE' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postId }) })

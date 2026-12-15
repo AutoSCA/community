@@ -5,7 +5,7 @@ import { BrandSymbol, BrandWordmark } from './BrandLogo';
 
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 700px)').matches);
-  const { authenticated, status, refresh } = useAuth();
+  const { authenticated, email, status, refresh } = useAuth();
 
   useEffect(() => {
     const small = window.matchMedia('(max-width: 700px)');
@@ -26,7 +26,7 @@ export function Sidebar() {
       <div className="account">
         {status === 'loading' && <span role="status">세션 확인 중</span>}
         {status === 'error' && <><span role="alert">세션을 확인하지 못했습니다.</span><button className="text-button" onClick={() => void refresh()}>다시 시도</button></>}
-        {status === 'ready' && (authenticated ? <strong>로그인됨</strong> : <a href={loginUrl}>AutoSCA 로그인 ↗</a>)}
+        {status === 'ready' && (authenticated ? <strong>{email}</strong> : <a href={loginUrl}>AutoSCA 로그인 ↗</a>)}
       </div>
     </div>
   </aside>;

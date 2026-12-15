@@ -28,7 +28,7 @@ npm run preview
 
 ## 다음 작업자가 먼저 할 일
 
-1. **실제 환경 확인:** `.env.example`의 API 기본 주소와 각 엔드포인트, 로그인 URL이 대상 환경과 맞는지 확인한다. 세션 확인은 Community 목록 API의 authenticated 값을 사용한다. 상세 규격은 [API 및 세션 통합](api.md)을 참고한다.
+1. **실제 환경 확인:** `.env.example`의 API 기본 주소와 각 엔드포인트, 로그인 URL이 대상 환경과 맞는지 확인한다. 세션 확인은 인증 API의 authenticated와 email 값을 사용한다. 상세 규격은 [API 및 세션 통합](api.md)을 참고한다.
 2. **비로그인 조회 확인:** 목록과 보고서를 비로그인으로 열어 본다. 참조 Lambda는 `TRENDING_PUBLIC_READ=true`일 때만 공개 조회를 허용한다. 프론트엔드에서 설정할 수 없는 조건이므로 401이 나오면 백엔드 담당자와 배포 설정을 확인한다.
 3. **세션 검증:** 로그인 상태에서 사이드바 상태와 새로고침 후 복원, 만료 후 비로그인 전환을 확인한다. 비로그인 화면과 로그인 링크도 확인한다. 요청에 쿠키가 전달되지 않으면 브라우저 쿠키 정책과 배포 환경의 CORS·쿠키 설정을 담당자와 확인한다. 로컬 개발 주소도 별도로 확인한다.
 4. **좋아요 검증:** 로그인 사용자의 등록·취소, 횟수와 상태, 중복 클릭 방지, 클릭 시 카드 이동 방지, 성공 후 현재 정렬의 첫 페이지 재조회, 비로그인 안내를 확인한다. 정렬과 이전·다음 커서 이동도 실제 데이터로 확인한다.
@@ -37,7 +37,7 @@ npm run preview
 
 ## 코드 위치와 주의사항
 
-- `src/auth/AuthContext.tsx`: Community 목록 API를 이용한 세션 확인과 전역 인증 상태. 진입과 창 포커스 복귀 시 세션을 확인한다.
+- `src/auth/AuthContext.tsx`: 인증 API를 이용한 세션 확인과 전역 인증 상태. 진입과 창 포커스 복귀 시 세션을 확인한다.
 - `src/api/index.ts`: 트렌딩 API 호출과 오류 처리. 쿠키 전송을 위해 `credentials: include`를 사용한다.
 - `src/pages/MainPage.tsx`, `src/components/RepositoryCard.tsx`: 목록, 정렬, 커서 이동 및 좋아요 UI.
 - `src/pages/ReportPage.tsx`: 보고서 조회와 현재 구현된 필터·차트.

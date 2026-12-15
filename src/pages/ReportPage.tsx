@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { api } from '../api';
 import { ErrorState, LoadingState } from '../components/Status';
 import { ReportSummary } from '../report/components/report/ReportSummary';
@@ -71,7 +73,7 @@ function ReportView({ postId }: { postId: string }) {
         </div>
         {rows.slice(0, limit).map(v => <details className="finding" key={v._key}>
           <summary><span className="severity" data-severity={v.severity}>{v.severity}</span> <strong>{v.id}</strong> <span className="muted">{v.package.name} {v.package.version}</span></summary>
-          <div className="finding-details">{v.title && <strong>{v.title}</strong>}{v.description && <p>{v.description}</p>}
+          <div className="finding-details">{v.title && <strong>{v.title}</strong>}{v.description && <div className="report-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml>{v.description}</ReactMarkdown></div>}
             <p>수정 버전 · {v.fixedVersions.join(', ') || '정보 없음'}</p><p>탐지 도구 · {v.detectedBy.join(', ') || '정보 없음'}</p>
           </div>
         </details>)}
